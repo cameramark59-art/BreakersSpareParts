@@ -33,7 +33,14 @@
             {% if message.product_name %}
             <small>Regarding: {{ message.product_name }}</small>
             {% endif %}
+            {% if message.image_filename %}
+            <a href="{{ url_for('static', filename='uploads/' ~ message.image_filename) }}" target="_blank">
+                <img class="chat-photo" src="{{ url_for('static', filename='uploads/' ~ message.image_filename) }}" alt="Shared picture">
+            </a>
+            {% endif %}
+            {% if message.body %}
             <p>{{ message.body }}</p>
+            {% endif %}
             <time>{{ message.created_at.strftime('%d %b %Y, %H:%M') }}</time>
         </div>
         {% else %}
@@ -45,7 +52,8 @@
         {% endfor %}
     </div>
 
-    <form method="POST" class="chat-input">
+    <form method="POST" class="chat-input" enctype="multipart/form-data">
+        <label class="chat-image-button" title="Attach picture">📷<input type="file" name="image" accept="image/jpeg,image/png,image/webp" hidden></label>
         <input type="text" name="body"
                placeholder="Write your message..."
                maxlength="5000" required>

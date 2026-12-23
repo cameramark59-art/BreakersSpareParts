@@ -1968,3 +1968,30 @@ footer {
         padding: 0 17px;
     }
 }
+
+
+/* Chat photo sharing */
+.chat-photo {
+    display: block;
+    max-width: 100%;
+    width: 260px;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+.chat-image-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #eaf5ed;
+    color: #087b45;
+    font-size: 23px;
+    cursor: pointer;
+}
+.chat-image-button:hover {
+    background: #d6eddd;
+}

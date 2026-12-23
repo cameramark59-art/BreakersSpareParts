@@ -164,6 +164,11 @@ def initialize_database():
             )
 
         conn.execute("""
+            ALTER TABLE messages
+            ADD COLUMN IF NOT EXISTS image_filename VARCHAR(255)
+        """)
+
+        conn.execute("""
             CREATE INDEX IF NOT EXISTS messages_conversation_idx
             ON messages(sender_id, recipient_id, created_at)
         """)
@@ -573,23 +578,48 @@ def chat(other_id):
 
         if request.method == "POST":
             body = request.form.get("body", "").strip()
+            photo = request.files.get("image")
+            filename = None
 
-            if not body or len(body) > 5000:
-                flash("Enter a message of up to 5,000 characters.", "error")
+            if photo and photo.filename:
+                if not allowed_file(photo.filename):
+                    flash("Only JPG, JPEG, PNG and WEBP images are allowed.", "error")
+                    return redirect(url_for("chat", other_id=other_id))
+
+                extension = photo.filename.rsplit(".", 1)[1].lower()
+                filename = secure_filename(
+                    f"chat_{secrets.token_hex(16)}.{extension}"
+                )
+                photo.save(UPLOAD_DIR / filename)
+
+            if not body and not filename:
+                flash("Write a message or select a picture.", "error")
                 return redirect(url_for("chat", other_id=other_id))
 
-            conn.execute("""
-                INSERT INTO messages
-                (sender_id, receiver_id, recipient_id, message)
-                VALUES (%s, %s, %s, %s)
-            """, (user_id, other_id, other_id, body))
+            if len(body) > 5000:
+                flash("Message is too long.", "error")
+                return redirect(url_for("chat", other_id=other_id))
+
+            try:
+                conn.execute("""
+                    INSERT INTO messages
+                    (sender_id, receiver_id, recipient_id, message, body, image_filename)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                """, (
+                    user_id, other_id, other_id,
+                    body, body, filename
+                ))
+            except Exception:
+                if filename and (UPLOAD_DIR / filename).exists():
+                    (UPLOAD_DIR / filename).unlink()
+                raise
 
             return redirect(url_for("chat", other_id=other_id))
 
         conversation = conn.execute("""
             SELECT
                 m.*,
-                m.message AS body,
+                COALESCE(m.message, m.body, '') AS body,
                 u.fullname AS sender_name,
                 NULL::text AS product_name
             FROM messages m

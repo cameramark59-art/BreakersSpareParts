@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Shop Automotive Parts | Breakers Spare Parts{% endblock %}
+{% block content %}
+
+<section class="marketplace-page">
+
+    <div class="marketplace-heading">
+        <span class="dashboard-kicker">BREAKERS SPARE PARTS</span>
+        <h1>Find Your Automotive Parts</h1>
+        <p>Explore quality new and second-hand spare parts at competitive prices.</p>
+    </div>
+
+    <div class="marketplace-filter-buttons">
+        <a href="/products" class="active">ALL PRODUCTS</a>
+        <a href="/products?condition=New">NEW PARTS</a>
+        <a href="/products?condition=Second+Hand">USED PARTS</a>
+    </div>
+
+    <form action="/products" method="GET" class="marketplace-search">
+        <input type="search" name="search"
+               value="{{ request.args.get('search', '') }}"
+               placeholder="Search engine, brakes, battery, tyres...">
+        <button type="submit">SEARCH</button>
+    </form>
+
+    <div class="marketplace-results-heading">
+        <h2>Available Products</h2>
+        <span>● IN STOCK</span>
+    </div>
+
+    <div class="marketplace-grid">
+        {% for product in products %}
+        <article class="marketplace-card">
+
+            <a href="{{ url_for('product_detail', product_id=product.id) }}"
+               class="marketplace-photo">
+                {% if product.image %}
+                <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                     alt="{{ product.name }}">
+                {% else %}
+                <div class="marketplace-no-photo"></div>
+                {% endif %}
+            </a>
+
+            <div class="marketplace-card-content">
+                <span class="marketplace-condition">{{ product.condition or 'Spare Part' }}</span>
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="marketplace-brand">{{ product.brand or 'Automotive Parts' }}</p>
+
+                {% if product.car_model %}
+                <p class="marketplace-model">Vehicle: {{ product.car_model }}</p>
+                {% endif %}
+
+
+
+                <div class="marketplace-price">
+                    £{{ "{:,.2f}".format(product.price) }}
+                </div>
+
+                <a class="marketplace-view"
+                   href="{{ url_for('product_detail', product_id=product.id) }}">
+                    VIEW PRODUCT →
+                </a>
+            </div>
+        </article>
+        {% else %}
+        <div class="marketplace-empty">
+            <h3>No products available</h3>
+            <p>Please try another search or visit again later.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

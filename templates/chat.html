@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="chat-section">
+
+    <div class="chat-header">
+        <a href="/messages">← Back</a>
+        <div>
+            <h2>{{ other.fullname }}</h2>
+            <p>Breakers Spare Parts messaging</p>
+        </div>
+    </div>
+
+    <div class="chat-messages">
+
+        {% for message in conversation %}
+        <div class="chat-bubble {% if message.sender_id == session.user_id %}mine{% else %}theirs{% endif %}">
+            {% if message.product_name %}
+            <small>Regarding: {{ message.product_name }}</small>
+            {% endif %}
+            <p>{{ message.body }}</p>
+            <time>{{ message.created_at.strftime('%d %b %Y, %H:%M') }}</time>
+        </div>
+        {% else %}
+        <p class="empty-chat">Start your conversation here.</p>
+        {% endfor %}
+
+    </div>
+
+    <form method="POST" class="chat-input">
+        <input type="text" name="body" placeholder="Write your message..." maxlength="5000" required>
+        <button type="submit">SEND →</button>
+    </form>
+
+</section>
+
+{% endblock %}

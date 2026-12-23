@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Breakers Spare Parts | Premium Automotive Marketplace</title>
+
+<meta name="description" content="Shop quality new and second-hand automotive spare parts at Breakers Spare Parts.">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <span>YOUR TRUSTED AUTOMOTIVE PARTS MARKETPLACE</span>
+    <span>Call: +237 672 69 15 37</span>
+</div>
+
+<header class="navbar">
+
+    <a href="/" class="brand">
+        <div class="brand-logo">B</div>
+        <div>
+            <strong>BREAKERS</strong>
+            <small>SPARE PARTS</small>
+        </div>
+    </a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">All Products</a>
+        <a href="/products?condition=New">New Parts</a>
+        <a href="/products?condition=Second+Hand">Used Parts</a>
+        <a href="#about">About Us</a>
+    </nav>
+
+    <a href="/products" class="nav-button">SHOP NOW ↗</a>
+
+</header>
+
+<div class="marketplace-shortcuts">
+    <a href="/products">ALL PRODUCTS</a>
+    <a href="/products?condition=New">NEW PARTS</a>
+    <a href="/products?condition=Second+Hand">SECOND-HAND PARTS</a>
+</div>
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            <span></span> QUALITY AUTOMOTIVE SPARE PARTS
+        </div>
+
+        <h1>
+            The Right Parts.<br>
+            <span>The Right Price.</span>
+        </h1>
+
+        <p>
+            Discover premium new and second-hand automotive
+            parts. Quality components, competitive prices
+            and reliable customer service.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/products" class="primary-btn">EXPLORE PRODUCTS ↗</a>
+            <a href="#categories" class="outline-btn">DISCOVER MORE</a>
+        </div>
+
+        <div class="hero-points">
+            <span>✓ Quality Selection</span>
+            <span>✓ New & Used Parts</span>
+            <span>✓ Customer Support</span>
+        </div>
+
+    </div>
+
+    <div class="hero-bottom">
+        BREAKERS SPARE PARTS — AUTOMOTIVE EXCELLENCE
+    </div>
+
+</section>
+
+<section class="search-section">
+
+    <div>
+        <span class="green-label">FIND YOUR PART</span>
+        <h2>What does your vehicle need?</h2>
+    </div>
+
+    <form action="/products" method="GET" class="search-box">
+        <span>⌕</span>
+        <input type="search" name="search"
+        placeholder="Search engine, battery, brakes, tyres...">
+        <button type="submit">SEARCH PARTS →</button>
+    </form>
+
+</section>
+
+<section class="categories" id="categories">
+
+    <div class="section-heading">
+        <div class="green-label">EXPLORE OUR COLLECTION</div>
+        <h2>Shop By Category</h2>
+        <p>Find the automotive components you need.</p>
+    </div>
+
+    <div class="category-grid">
+
+        <a href="/products" class="category-card">
+            <img src="{{ url_for('static', filename='images/brakes.jpg') }}">
+            <div class="category-content">
+                <span>01 / BRAKING SYSTEM</span>
+                <h3>Brake Components</h3>
+                <b>EXPLORE PARTS ↗</b>
+            </div>
+        </a>
+
+        <a href="/products" class="category-card">
+            <img src="{{ url_for('static', filename='images/battery.jpg') }}">
+            <div class="category-content">
+                <span>02 / ELECTRICAL</span>
+                <h3>Car Batteries</h3>
+                <b>EXPLORE PARTS ↗</b>
+            </div>
+        </a>
+
+        <a href="/products" class="category-card">
+            <img src="{{ url_for('static', filename='images/exhaust.jpg') }}">
+            <div class="category-content">
+                <span>03 / ENGINE SYSTEM</span>
+                <h3>Exhaust Systems</h3>
+                <b>EXPLORE PARTS ↗</b>
+            </div>
+        </a>
+
+        <a href="/products" class="category-card">
+            <img src="{{ url_for('static', filename='images/tyres.jpg') }}">
+            <div class="category-content">
+                <span>04 / WHEELS & SUSPENSION</span>
+                <h3>Tyres & Suspension</h3>
+                <b>EXPLORE PARTS ↗</b>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+<section class="featured">
+
+    <div class="section-heading">
+        <div class="green-label">QUALITY AUTOMOTIVE PRODUCTS</div>
+        <h2>Featured Products</h2>
+        <p>Discover some of our available spare parts.</p>
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <article class="product-card">
+
+            {% if product.image %}
+            <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}" alt="{{ product.name }}">
+            {% else %}
+            <div class="product-placeholder">⚙</div>
+            {% endif %}
+
+            <div class="product-info">
+
+                <span class="condition">{{ product.condition }}</span>
+
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.brand or 'Automotive Part' }}</p>
+
+                <strong>£{{ "{:,.2f}".format(product.price) }}</strong>
+
+                <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                    VIEW PRODUCT →
+                </a>
+
+            </div>
+
+        </article>
+
+        {% else %}
+
+        <div class="empty-products">
+            <h3>Our collection is coming soon.</h3>
+            <p>New products will appear here when added to our catalogue.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="center-button">
+        <a href="/products" class="primary-btn">VIEW ALL PRODUCTS →</a>
+    </div>
+
+</section>
+
+<section class="condition-section">
+
+    <div class="condition-text">
+        <div class="green-label">MORE CHOICE. MORE VALUE.</div>
+        <h2>New or Second-Hand.<br>We've Got You Covered.</h2>
+        <p>
+            Choose from brand-new automotive components
+            or quality second-hand parts at competitive prices.
+        </p>
+
+        <a href="/products" class="primary-btn">BROWSE OUR CATALOGUE →</a>
+    </div>
+
+    <div class="condition-box">
+        <div class="condition-item">
+            <span>01</span>
+            <div>
+                <h3>Brand New Parts</h3>
+                <p>Explore new automotive components.</p>
+            </div>
+        </div>
+
+        <div class="condition-item">
+            <span>02</span>
+            <div>
+                <h3>Second-Hand Parts</h3>
+                <p>Discover affordable used components.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <div class="green-label">ABOUT OUR BUSINESS</div>
+
+    <h2>Driven By Quality.<br>Built Around Your Needs.</h2>
+
+    <p>
+        Breakers Spare Parts is an automotive parts business
+        focused on making new and second-hand vehicle
+        components accessible to customers.
+    </p>
+
+    <a href="https://wa.me/237672691537" class="whatsapp-btn">
+        CONTACT US ON WHATSAPP ↗
+    </a>
+
+</section>
+
+<footer id="contact">
+
+    <div class="footer-main">
+
+        <div>
+            <div class="footer-brand">BREAKERS <span>SPARE PARTS</span></div>
+            <p>Your destination for automotive spare parts.</p>
+        </div>
+
+        <div>
+            <h3>QUICK LINKS</h3>
+            <a href="/">Home</a>
+            <a href="/products">Shop Products</a>
+            <a href="/products?condition=New">New Parts</a>
+            <a href="/products?condition=Second+Hand">Used Parts</a>
+        </div>
+
+        <div>
+            <h3>CONTACT INFORMATION</h3>
+            <p>Phone: +237 672 69 15 37</p>
+            <p>Email: breakerspareparts@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 BREAKERS SPARE PARTS. ALL RIGHTS RESERVED.
+    </div>
+
+</footer>
+
+</body>
+</html>

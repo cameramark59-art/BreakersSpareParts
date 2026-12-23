@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrator Login | Breakers Spare Parts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101412;color:#fff;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:100%;max-width:410px;background:#1b211e;padding:35px 28px;border-radius:16px;border:1px solid #34443a;box-shadow:0 15px 50px #0008}
+.logo{text-align:center;color:#a6ed45;font-size:25px;font-weight:900;letter-spacing:1px}
+.subtitle{text-align:center;color:#aab5ad;margin:10px 0 30px}
+label{display:block;margin:17px 0 8px;color:#dce5de;font-size:14px}
+input{width:100%;padding:14px;border:1px solid #405047;border-radius:8px;background:#101512;color:white;font-size:15px;outline:none}
+input:focus{border-color:#a6ed45}
+button{width:100%;margin-top:25px;padding:15px;border:0;border-radius:8px;background:#a6ed45;color:#101510;font-weight:bold;font-size:16px;cursor:pointer}
+button:hover{background:#c0ff68}
+.flash{background:#492323;color:#ffdada;padding:12px;border-radius:7px;margin-bottom:15px;text-align:center}
+.footer{text-align:center;color:#829087;font-size:12px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="login-box">
+<div class="logo">BREAKERS</div>
+<div class="subtitle">SPARE PARTS · ADMINISTRATION</div>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<div class="flash">{{ message }}</div>
+{% endfor %}
+{% endwith %}
+<form method="POST">
+<label>Administrator Email</label>
+<input type="email" name="email" placeholder="Enter admin email" required>
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter admin password" required>
+<button type="submit">ADMIN SIGN IN</button>
+</form>
+<div class="footer">Authorised administrators only</div>
+</div>
+</body>
+</html>

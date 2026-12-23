@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-section">
+    <div class="green-label">DIRECT MESSAGING</div>
+    <h1>Your Conversations</h1>
+    <p>Communicate directly with customers and the administrator.</p>
+
+    <div class="conversation-list">
+        {% for person in conversations %}
+        <a href="/chat/{{ person.other_id }}" class="conversation-item">
+            <div class="chat-avatar">{{ person.other_name[0]|upper }}</div>
+            <div>
+                <h3>{{ person.other_name }}</h3>
+                <p>Open conversation →</p>
+            </div>
+        </a>
+        {% else %}
+        <p>No conversations yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

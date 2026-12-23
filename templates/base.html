@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}Breakers Spare Parts{% endblock %}</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <span>BREAKERS SPARE PARTS</span>
+    <span>+237 672 69 15 37</span>
+</div>
+
+<header class="navbar">
+
+    <a href="/" class="brand">
+        <div class="brand-logo">B</div>
+        <div>
+            <strong>BREAKERS</strong>
+            <small>SPARE PARTS</small>
+        </div>
+    </a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+
+        {% if session.get('user_id') %}
+            <a href="/messages">Messages</a>
+
+            {% if session.get('role') == 'admin' %}
+                <a href="/admin">Admin Panel</a>
+            {% endif %}
+
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </nav>
+
+</header>
+
+{% with alerts = get_flashed_messages(with_categories=true) %}
+    {% for category, message in alerts %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<footer id="contact">
+    <div class="footer-main">
+        <div>
+            <div class="footer-brand">BREAKERS <span>SPARE PARTS</span></div>
+            <p>Your automotive parts marketplace.</p>
+        </div>
+
+        <div>
+            <h3>QUICK LINKS</h3>
+            <a href="/">Home</a>
+            <a href="/products">Shop Parts</a>
+            <a href="/register">Create Account</a>
+        </div>
+
+        <div>
+            <h3>CONTACT</h3>
+            <p>+237 672 69 15 37</p>
+            <p>breakerspareparts@gmail.com</p>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2026 BREAKERS SPARE PARTS. ALL RIGHTS RESERVED.
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-card">
+        <div class="green-label">JOIN OUR MARKETPLACE</div>
+        <h1>Create Account</h1>
+        <p>Register to contact us and discover automotive parts.</p>
+
+        <form method="POST">
+            <label>Full Name</label>
+            <input type="text" name="fullname" placeholder="Your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password" minlength="8" placeholder="Minimum 8 characters" required>
+
+            <button class="primary-btn full-btn">CREATE ACCOUNT</button>
+        </form>
+
+        <p class="auth-switch">
+            Already registered? <a href="/login">Login here</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}

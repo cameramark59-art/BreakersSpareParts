@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="detail-section">
+
+    <div class="detail-gallery">
+        {% for image in images %}
+        <img src="{{ url_for('static', filename='uploads/' ~ image.filename) }}"
+             alt="{{ product.name }}">
+        {% else %}
+            {% if product.image %}
+            <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                 alt="{{ product.name }}">
+            {% else %}
+            <div class="product-placeholder">⚙</div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <div class="detail-info">
+
+        <span class="condition">{{ product.condition }}</span>
+
+        <h1>{{ product.name }}</h1>
+
+        <div class="detail-price">
+            £{{ "{:,.2f}".format(product.price) }}
+        </div>
+
+        <p><strong>Brand:</strong> {{ product.brand or 'Not specified' }}</p>
+        <p><strong>Compatible model:</strong> {{ product.car_model or 'Not specified' }}</p>
+        <p><strong>Category:</strong> {{ product.category or 'General' }}</p>
+        <p><strong>Availability:</strong> {{ product.stock }} available</p>
+
+        <h3>Product Description</h3>
+        <p class="description">{{ product.description }}</p>
+
+        {% if session.get('user_id') %}
+        <form method="POST" action="{{ url_for('contact_admin', product_id=product.id) }}">
+            <button class="primary-btn full-btn">MESSAGE SELLER ABOUT THIS PRODUCT</button>
+        </form>
+        {% else %}
+        <div class="guest-buy-box">
+            <h3>Interested in buying this part?</h3>
+            <p>Create your free customer account to contact the seller and arrange your purchase.</p>
+            <a href="/register" class="primary-btn full-btn">REGISTER TO BUY THIS PART →</a>
+            <a href="/login" class="guest-login-link">Already registered? Login</a>
+        </div>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

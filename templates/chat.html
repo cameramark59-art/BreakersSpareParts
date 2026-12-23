@@ -1,18 +1,33 @@
 {% extends "base.html" %}
-{% block content %}
+{% block title %}Chat With Supplier | Breakers Spare Parts{% endblock %}
 
+{% block content %}
 <section class="chat-section">
 
     <div class="chat-header">
-        <a href="/messages">← Back</a>
+        <a href="/messages" class="chat-back">← Back</a>
+        <div class="chat-title">
+            <div class="supplier-avatar">B</div>
+            <div>
+                <h2>{{ other.fullname }}</h2>
+                <p>Breakers Spare Parts · Supplier Inbox</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="supplier-welcome">
+        <span class="welcome-icon">✉</span>
         <div>
-            <h2>{{ other.fullname }}</h2>
-            <p>Breakers Spare Parts messaging</p>
+            <h3>CHAT WITH OUR SUPPLIER</h3>
+            <p>
+                Welcome to our supplier's inbox! 👋
+                Please send a screenshot of the product(s) you want to buy
+                or a description of what you want to buy.
+            </p>
         </div>
     </div>
 
     <div class="chat-messages">
-
         {% for message in conversation %}
         <div class="chat-bubble {% if message.sender_id == session.user_id %}mine{% else %}theirs{% endif %}">
             {% if message.product_name %}
@@ -22,16 +37,20 @@
             <time>{{ message.created_at.strftime('%d %b %Y, %H:%M') }}</time>
         </div>
         {% else %}
-        <p class="empty-chat">Start your conversation here.</p>
+        <div class="empty-chat">
+            <span>💬</span>
+            <h3>Start a conversation</h3>
+            <p>Send us the details of the spare part you need.</p>
+        </div>
         {% endfor %}
-
     </div>
 
     <form method="POST" class="chat-input">
-        <input type="text" name="body" placeholder="Write your message..." maxlength="5000" required>
-        <button type="submit">SEND →</button>
+        <input type="text" name="body"
+               placeholder="Write your message..."
+               maxlength="5000" required>
+        <button type="submit">SEND <span>➤</span></button>
     </form>
 
 </section>
-
 {% endblock %}

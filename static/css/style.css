@@ -1702,3 +1702,35 @@ footer {
         height: 165px;
     }
 }
+
+
+/* Floating Message Admin button */
+.floating-admin-chat {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #087b45;
+    border: 3px solid #ffffff;
+    box-shadow: 0 5px 22px rgba(0, 80, 40, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: transform .2s ease, background .2s ease;
+}
+.floating-admin-chat:hover {
+    background: #075f37;
+    transform: scale(1.08);
+}
+.floating-admin-chat svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

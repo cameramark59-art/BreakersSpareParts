@@ -608,6 +608,26 @@ def chat(other_id):
     )
 
 
+@app.route("/message-admin")
+@login_required
+def message_admin():
+    with get_db() as conn:
+        admin = conn.execute("""
+            SELECT id FROM users
+            WHERE role = 'admin'
+            ORDER BY id LIMIT 1
+        """).fetchone()
+
+    if not admin:
+        flash("Administrator is currently unavailable.", "error")
+        return redirect(url_for("home"))
+
+    if admin["id"] == session["user_id"]:
+        return redirect(url_for("admin_dashboard"))
+
+    return redirect(url_for("chat", other_id=admin["id"]))
+
+
 @app.route("/contact-admin/<int:product_id>", methods=["POST"])
 @login_required
 def contact_admin(product_id):

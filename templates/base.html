@@ -54,6 +54,17 @@
 
 {% block content %}{% endblock %}
 
+
+{% if session.get('role') != 'admin' %}
+<a href="{{ url_for('message_admin') if session.get('user_id') else url_for('login') }}"
+   class="floating-admin-chat" aria-label="Message Admin" title="Message Admin">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 1 1 21 11.5Z"/>
+        <path d="M8 11h8M8 14h5"/>
+    </svg>
+</a>
+{% endif %}
+
 <footer id="contact">
     <div class="footer-main">
         <div>

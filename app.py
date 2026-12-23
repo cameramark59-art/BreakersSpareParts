@@ -80,22 +80,34 @@ def admin_required(f):
 
 def initialize_database():
     with get_db() as conn:
-
         conn.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 id BIGSERIAL PRIMARY KEY,
+                name VARCHAR(150),
                 fullname VARCHAR(150) NOT NULL,
+                username VARCHAR(100),
                 email VARCHAR(150) UNIQUE NOT NULL,
+                phone VARCHAR(50),
+                country VARCHAR(100),
+                is_banned INTEGER DEFAULT 0,
                 password TEXT NOT NULL,
                 role VARCHAR(20) DEFAULT 'customer',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
 
-        conn.execute("""
-            ALTER TABLE users
-            ADD COLUMN IF NOT EXISTS role VARCHAR(20) DEFAULT 'customer'
-        """)
+        for column, definition in [
+            ("name", "VARCHAR(150)"),
+            ("fullname", "VARCHAR(150)"),
+            ("username", "VARCHAR(100)"),
+            ("phone", "VARCHAR(50)"),
+            ("country", "VARCHAR(100)"),
+            ("is_banned", "INTEGER DEFAULT 0"),
+            ("role", "VARCHAR(20) DEFAULT 'customer'")
+        ]:
+            conn.execute(
+                f"ALTER TABLE users ADD COLUMN IF NOT EXISTS {column} {definition}"
+            )
 
         conn.execute("""
             CREATE TABLE IF NOT EXISTS products (
@@ -108,8 +120,14 @@ def initialize_database():
                 price NUMERIC(12,2) NOT NULL,
                 condition VARCHAR(30) NOT NULL,
                 stock INTEGER DEFAULT 0,
+                image TEXT,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
+        """)
+
+        conn.execute("""
+            ALTER TABLE products
+            ADD COLUMN IF NOT EXISTS image TEXT
         """)
 
         conn.execute("""
@@ -125,25 +143,37 @@ def initialize_database():
             CREATE TABLE IF NOT EXISTS messages (
                 id BIGSERIAL PRIMARY KEY,
                 sender_id BIGINT NOT NULL REFERENCES users(id),
-                recipient_id BIGINT NOT NULL REFERENCES users(id),
+                receiver_id BIGINT REFERENCES users(id),
+                recipient_id BIGINT REFERENCES users(id),
+                message TEXT,
+                body TEXT,
                 product_id BIGINT REFERENCES products(id) ON DELETE SET NULL,
-                body TEXT NOT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
+
+        for column, definition in [
+            ("receiver_id", "BIGINT"),
+            ("recipient_id", "BIGINT"),
+            ("message", "TEXT"),
+            ("body", "TEXT"),
+            ("product_id", "BIGINT")
+        ]:
+            conn.execute(
+                f"ALTER TABLE messages ADD COLUMN IF NOT EXISTS {column} {definition}"
+            )
 
         conn.execute("""
             CREATE INDEX IF NOT EXISTS messages_conversation_idx
             ON messages(sender_id, recipient_id, created_at)
         """)
 
-        # Create the first administrator from .env
         admin_email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
         admin_password = os.environ.get("ADMIN_PASSWORD", "")
 
         if admin_email and admin_password:
             existing = conn.execute(
-                "SELECT id FROM users WHERE email = %s",
+                "SELECT id FROM users WHERE LOWER(email) = %s",
                 (admin_email,)
             ).fetchone()
 
@@ -167,6 +197,10 @@ def initialize_database():
                     generate_password_hash(admin_password),
                     "Not specified"
                 ))
+
+
+# Initialize database automatically for Render/Gunicorn.
+initialize_database()
 
 
 @app.route("/")

@@ -35,7 +35,7 @@
             <a href="{{ url_for('product_detail', product_id=product.id) }}"
                class="marketplace-photo">
                 {% if product.image %}
-                <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                <img src="{{ (product.image if product.image.startswith('http') else url_for('static', filename='uploads/' ~ product.image)) }}"
                      alt="{{ product.name }}">
                 {% else %}
                 <div class="marketplace-no-photo"></div>

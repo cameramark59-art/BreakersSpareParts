@@ -5,6 +5,8 @@ from functools import wraps
 from decimal import Decimal, InvalidOperation
 
 import psycopg
+import cloudinary
+import cloudinary.uploader
 from psycopg.rows import dict_row
 from flask import (
     Flask, render_template, request, redirect,
@@ -33,6 +35,30 @@ app.secret_key = os.environ.get("SECRET_KEY", secrets.token_hex(32))
 app.config["MAX_CONTENT_LENGTH"] = 45 * 1024 * 1024
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+
+cloudinary.config(
+    cloud_name=os.environ.get("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.environ.get("CLOUDINARY_API_KEY"),
+    api_secret=os.environ.get("CLOUDINARY_API_SECRET"),
+    secure=True
+)
+
+
+def upload_to_cloudinary(file, folder):
+    if not all(os.environ.get(key) for key in (
+        "CLOUDINARY_CLOUD_NAME",
+        "CLOUDINARY_API_KEY",
+        "CLOUDINARY_API_SECRET"
+    )):
+        raise RuntimeError("Cloudinary environment variables are missing.")
+
+    result = cloudinary.uploader.upload(
+        file,
+        folder=folder,
+        resource_type="image"
+    )
+    return result["secure_url"]
+
 
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 
@@ -470,41 +496,25 @@ def add_product():
         flash("Only JPG, JPEG, PNG and WEBP pictures are allowed.", "error")
         return redirect(url_for("admin_dashboard"))
 
-    saved_files = []
+    with get_db() as conn:
+        product = conn.execute("""
+            INSERT INTO products
+            (name, brand, car_model, category, description,
+             price, condition, stock)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
+        """, (
+            name, brand, car_model, category, description,
+            price, condition, stock
+        )).fetchone()
 
-    try:
-        with get_db() as conn:
-            product = conn.execute("""
-                INSERT INTO products
-                (name, brand, car_model, category, description,
-                 price, condition, stock)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-                RETURNING id
-            """, (
-                name, brand, car_model, category, description,
-                price, condition, stock
-            )).fetchone()
+        for photo in photos:
+            image_url = upload_to_cloudinary(photo, "breakers-spare-parts/products")
 
-            for photo in photos:
-                extension = photo.filename.rsplit(".", 1)[1].lower()
-                filename = secure_filename(
-                    f"{secrets.token_hex(16)}.{extension}"
-                )
-
-                photo.save(UPLOAD_DIR / filename)
-                saved_files.append(filename)
-
-                conn.execute("""
-                    INSERT INTO product_images (product_id, filename)
-                    VALUES (%s, %s)
-                """, (product["id"], filename))
-
-    except Exception:
-        for filename in saved_files:
-            path = UPLOAD_DIR / filename
-            if path.exists():
-                path.unlink()
-        raise
+            conn.execute("""
+                INSERT INTO product_images (product_id, filename)
+                VALUES (%s, %s)
+            """, (product["id"], image_url))
 
     flash("Product published successfully.", "success")
     return redirect(url_for("admin_dashboard"))
@@ -586,11 +596,9 @@ def chat(other_id):
                     flash("Only JPG, JPEG, PNG and WEBP images are allowed.", "error")
                     return redirect(url_for("chat", other_id=other_id))
 
-                extension = photo.filename.rsplit(".", 1)[1].lower()
-                filename = secure_filename(
-                    f"chat_{secrets.token_hex(16)}.{extension}"
+                filename = upload_to_cloudinary(
+                    photo, "breakers-spare-parts/chat"
                 )
-                photo.save(UPLOAD_DIR / filename)
 
             if not body and not filename:
                 flash("Write a message or select a picture.", "error")
@@ -610,8 +618,6 @@ def chat(other_id):
                     body, body, filename
                 ))
             except Exception:
-                if filename and (UPLOAD_DIR / filename).exists():
-                    (UPLOAD_DIR / filename).unlink()
                 raise
 
             return redirect(url_for("chat", other_id=other_id))

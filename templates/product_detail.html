@@ -5,11 +5,11 @@
 
     <div class="detail-gallery">
         {% for image in images %}
-        <img src="{{ url_for('static', filename='uploads/' ~ image.filename) }}"
+        <img src="{{ (image.filename if image.filename.startswith('http') else url_for('static', filename='uploads/' ~ image.filename)) }}"
              alt="{{ product.name }}">
         {% else %}
             {% if product.image %}
-            <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+            <img src="{{ (product.image if product.image.startswith('http') else url_for('static', filename='uploads/' ~ product.image)) }}"
                  alt="{{ product.name }}">
             {% else %}
             <div class="product-placeholder">⚙</div>

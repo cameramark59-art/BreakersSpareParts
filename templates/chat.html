@@ -34,8 +34,8 @@
             <small>Regarding: {{ message.product_name }}</small>
             {% endif %}
             {% if message.image_filename %}
-            <a href="{{ url_for('static', filename='uploads/' ~ message.image_filename) }}" target="_blank">
-                <img class="chat-photo" src="{{ url_for('static', filename='uploads/' ~ message.image_filename) }}" alt="Shared picture">
+            <a href="{{ (message.image_filename if message.image_filename.startswith('http') else url_for('static', filename='uploads/' ~ message.image_filename)) }}" target="_blank">
+                <img class="chat-photo" src="{{ (message.image_filename if message.image_filename.startswith('http') else url_for('static', filename='uploads/' ~ message.image_filename)) }}" alt="Shared picture">
             </a>
             {% endif %}
             {% if message.body %}

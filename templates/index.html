@@ -9,6 +9,21 @@
 <meta name="description" content="Shop quality new and second-hand automotive spare parts at Breakers Spare Parts.">
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+.reviews-section{padding:75px 6%;background:#f5f8f5}
+.reviews-heading{text-align:center;margin-bottom:35px}
+.reviews-heading h2{font-size:34px;color:#17251b;margin:12px 0}
+.reviews-heading p{color:#68756b}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.review-card{background:#fff;padding:25px;border-radius:14px;border:1px solid #e5ece6;box-shadow:0 8px 25px rgba(0,0,0,.04)}
+.review-stars{color:#e5a51a;letter-spacing:3px;font-size:19px}
+.review-card h3{font-size:17px;color:#203c29;margin:13px 0 8px}
+.review-card p{color:#657168;line-height:1.7;font-size:14px}
+.review-tag{display:inline-block;margin-top:12px;padding:6px 10px;background:#eaf5ec;color:#28733d;border-radius:20px;font-size:11px;font-weight:700}
+.reviews-bottom{text-align:center;margin-top:30px;color:#536457}
+</style>
+
 </head>
 
 <body>
@@ -39,6 +54,203 @@
     <a href="/products" class="nav-button">SHOP NOW ↗</a>
 
 </header>
+
+
+<!-- CHRISTMAS CUSTOMER REVIEW POPUPS -->
+<style>
+.review-notification-area{min-height:82px;padding:10px 15px;background:#f5faf6;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.review-popup{width:min(100%,480px);padding:12px 16px;background:#fff;border:1px solid #dcecdf;border-left:4px solid #239447;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.08);animation:reviewSlideIn .65s ease both}
+.review-popup strong{color:#1d7138;font-size:14px}
+.review-popup p{margin:5px 0 0;color:#47534a;font-size:13px;line-height:1.5}
+.review-popup .review-rating{color:#e5a51a;letter-spacing:2px}
+@keyframes reviewSlideIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.review-notification-area{min-height:82px;padding:8px 12px}.review-popup{padding:10px 12px}}
+</style>
+
+<div class="customer-popup-heading">
+    <h2>OUR CUSTOMERS' REVIEWS</h2>
+</div>
+<style>
+.customer-popup-heading {
+    text-align: center;
+    padding: 16px 10px 5px;
+}
+.customer-popup-heading h2 {
+    margin: 0;
+    color: #176b32;
+    font-size: 19px;
+    font-weight: 900;
+}
+</style>
+
+<div class="review-notification-area" aria-live="polite"></div>
+<script>
+(() => {
+    const reviews = [
+        ["James Wilson", "Great prices on car spare parts. Very affordable!"],
+        ["Oliver Brown", "Just got my order delivered. Thank you!"],
+        ["Daniel Smith", "A convenient place to find new and used car parts."],
+        ["Sophie Martin", "I love the selection of automotive spare parts."],
+        ["Michael Anderson", "Good prices and easy communication with the supplier."],
+        ["Emma Johnson", "Found the replacement parts I was looking for."],
+        ["Lucas Taylor", "Great options for second-hand car parts."],
+        ["Alexander Moore", "A useful marketplace for new automotive parts."],
+        ["Isabella Thomas", "Easy to browse and find different car components."],
+        ["William Davis", "Good variety of engines and mechanical parts."],
+        ["Charlotte White", "Affordable options for vehicle replacement parts."],
+        ["Benjamin Harris", "I like having new and second-hand parts in one place."],
+        ["Amelia Clark", "Very easy to contact the supplier about products."],
+        ["Henry Lewis", "Good selection of car accessories and body parts."],
+        ["Emily Walker", "A helpful website for searching for spare parts."],
+        ["Ethan Hall", "Found useful options for my vehicle."],
+        ["Mia Allen", "Competitive prices on automotive components."],
+        ["Noah Young", "A simple way to explore available car parts."],
+        ["Grace King", "Nice selection of Toyota and other vehicle parts."],
+        ["Jack Wright", "Good place to search for affordable gearboxes."],
+        ["Liam Scott", "A convenient place to browse affordable car parts."],
+        ["Ava Green", "I like the variety of new and second-hand parts."],
+        ["Ethan Baker", "Easy to find different automotive components."],
+        ["Chloe Adams", "Good options for people shopping on a budget."],
+        ["Mason Nelson", "A useful marketplace for replacement car parts."],
+        ["Ella Carter", "Nice selection of vehicle components."],
+        ["Logan Mitchell", "Helpful way to search for engine parts."],
+        ["Lily Perez", "Good variety of automotive products."],
+        ["Jacob Roberts", "Easy to browse the available spare parts."],
+        ["Amelia Turner", "A convenient place to compare available parts."],
+        ["Leo Phillips", "Found useful options for my vehicle."],
+        ["Hannah Campbell", "Good selection of second-hand components."],
+        ["Ryan Parker", "I like the choice between new and used parts."],
+        ["Zoe Evans", "A straightforward website for car spare parts."],
+        ["Samuel Edwards", "Useful options for engine replacement parts."],
+        ["Layla Collins", "Good place to browse car accessories."],
+        ["David Stewart", "The product categories make browsing simple."],
+        ["Nora Sanchez", "A convenient marketplace for vehicle parts."],
+        ["Aaron Morris", "Affordable options for different car needs."],
+        ["Lucy Rogers", "Nice range of automotive components."],
+        ["Gabriel Reed", "Easy to contact the supplier about a product."],
+        ["Stella Cook", "A helpful place to search for replacement parts."],
+        ["Isaac Morgan", "Good choices for new automotive parts."],
+        ["Ruby Bell", "Useful second-hand parts at competitive prices."],
+        ["Nathan Murphy", "A simple way to explore car components."],
+        ["Alice Bailey", "Good selection of mechanical parts."],
+        ["Caleb Rivera", "Easy to browse different spare parts."],
+        ["Violet Cooper", "A useful marketplace for car owners."],
+        ["Owen Richardson", "Good options for replacement gearboxes."],
+        ["Aria Cox", "I like the range of parts available."],
+        ["Dylan Howard", "A convenient place to search for Toyota parts."],
+        ["Freya Ward", "Useful options for different vehicle models."],
+        ["Luke Torres", "Good place to explore brake components."],
+        ["Maya Peterson", "A nice selection of automotive products."],
+        ["Julian Gray", "Helpful for finding vehicle replacement parts."],
+        ["Eva Ramirez", "Affordable choices for car maintenance."],
+        ["Connor James", "A convenient place to browse engines."],
+        ["Ivy Watson", "Good variety of body and exterior parts."],
+        ["Thomas Brooks", "Easy to explore the available catalogue."],
+        ["Elena Kelly", "A useful place to find car accessories."],
+        ["Adrian Sanders", "Good options for Mercedes-Benz parts."],
+        ["Clara Price", "I like having different parts in one place."],
+        ["Felix Bennett", "Useful choices for BMW replacement parts."],
+        ["Naomi Wood", "A convenient way to browse used car parts."],
+        ["Oscar Barnes", "Good range of electrical components."],
+        ["Sarah Ross", "Easy to search for the parts I need."],
+        ["Eli Henderson", "A helpful automotive parts marketplace."],
+        ["Mila Coleman", "Good options for affordable vehicle repairs."],
+        ["Jayden Jenkins", "Nice selection of suspension components."],
+        ["Lena Perry", "A convenient place to explore new parts."],
+        ["Theo Powell", "Useful options for cooling system parts."],
+        ["Bella Long", "Good variety of replacement components."],
+        ["Adam Patterson", "A straightforward car parts website."],
+        ["Isla Hughes", "Easy to browse different product categories."],
+        ["Max Flores", "Good options for exhaust system components."],
+        ["Ruby Washington", "A useful place to look for car batteries."],
+        ["Finn Butler", "Convenient way to search for vehicle parts."],
+        ["Sienna Simmons", "Good selection for different automotive needs."],
+        ["Kai Foster", "I like the available new and used options."],
+        ["Grace Gonzales", "A helpful place to explore spare parts."],
+        ["Miles Bryant", "Useful options for steering and suspension."],
+        ["Emma Alexander", "Easy to find different car components."],
+        ["Jasper Russell", "Good place to browse replacement body parts."],
+        ["Poppy Griffin", "A convenient marketplace for car accessories."],
+        ["George Diaz", "Useful choices for mechanical replacement parts."],
+        ["Daisy Hayes", "Nice range of automotive products to explore."],
+        ["Hugo Myers", "Good options for vehicle electrical parts."],
+        ["Martha Ford", "A simple way to search for spare parts."],
+        ["Louis Hamilton", "Convenient catalogue for new car parts."],
+        ["Rose Graham", "Useful options for affordable second-hand parts."],
+        ["Arthur Sullivan", "A good place to browse engine components."],
+        ["Luna Wallace", "Easy to explore available vehicle products."],
+        ["Edward Woods", "Good variety of replacement car components."],
+        ["Amara Okafor", "A useful marketplace for affordable spare parts."],
+        ["Chinedu Eze", "Good options for both new and used parts."],
+        ["Fatima Bello", "Easy to browse the automotive catalogue."],
+        ["Tunde Adeyemi", "A convenient place to look for car parts."],
+        ["Ngozi Nwosu", "Useful choices for different vehicle models."],
+        ["Daniel Mensah", "Good variety of automotive components."],
+        ["Kwame Boateng", "A helpful place to explore spare parts."],
+        ["Aisha Mohammed", "Affordable options for vehicle maintenance."],
+        ["Samuel Osei", "A convenient way to browse car parts."]
+    ];
+    const area = document.querySelector(".review-notification-area");
+    if (!area || !reviews.length) return;
+    let index = 0;
+    function showReview() {
+        const [name, message] = reviews[index];
+        const card = document.createElement("div");
+        card.className = "review-popup";
+        const heading = document.createElement("strong");
+        heading.textContent = name;
+        const stars = document.createElement("p");
+        stars.className = "review-rating";
+        stars.textContent = "★★★★★";
+        const text = document.createElement("p");
+        text.textContent = message;
+        card.append(heading, stars, text);
+        area.replaceChildren(card);
+        index = (index + 1) % reviews.length;
+    }
+    showReview();
+    setInterval(showReview, 4500);
+})();
+</script>
+
+
+<div class="active-customers-banner">
+    <div class="active-customers-count">113K+</div>
+    <div class="active-customers-text">
+        <strong>ACTIVE CUSTOMERS WORLDWIDE</strong>
+        <p>Buy your spare parts and get them delivered to your doorstep.</p>
+    </div>
+</div>
+
+<style>
+.active-customers-banner {
+    margin: 14px 15px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: linear-gradient(120deg, #e8f8ed, #ffffff);
+    border: 1px solid #ccebd5;
+    border-radius: 14px;
+    text-align: left;
+}
+.active-customers-count {
+    color: #16843b;
+    font-size:  thirty;
+    font-size: 30px;
+    font-weight: 900;
+}
+.active-customers-text strong {
+    color: #176b32;
+    font-size: 14px;
+}
+.active-customers-text p {
+    margin: 5px 0 0;
+    color: #526358;
+    font-size: 12px;
+}
+</style>
 
 <div class="marketplace-shortcuts">
     <a href="/products">ALL PRODUCTS</a>
@@ -240,6 +452,9 @@
     </div>
 
 </section>
+
+
+
 
 <section class="about" id="about">
 
